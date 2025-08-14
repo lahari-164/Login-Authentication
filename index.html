@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Login Page</title>
+</head>
+<body>
+    <div class="login-container">
+        <h2>Login</h2>
+        <form id="login-form">
+            <input type="text" id="username" placeholder="Username" required>
+            <input type="password" id="password" placeholder="Password" required> <br>
+            <button type="submit">Login</button>
+            <p class="register-link">Don't have an account? <a href="#" id="show-register">Register</a></p>
+            <p id="login-message"></p>
+        </form>
+        <form id="register-form" style="display:none;">
+            <input type="text" id="reg-username" placeholder="Username" required><br>
+            <input type="password" id="reg-password" placeholder="Password" required>
+            <br>
+            <button type="submit">Register</button>
+            <p class="register-link">Already have an account? <a href="#" id="show-login">Login</a></p>
+            <p id="register-message"></p>
+        </form>
+    </div>
+    <script>
+        
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        const showRegister = document.getElementById('show-register');
+        const showLogin = document.getElementById('show-login');
+        const loginMsg = document.getElementById('login-message');
+        const registerMsg = document.getElementById('register-message');
+
+        showRegister.onclick = function(e) {
+            e.preventDefault();
+            loginForm.style.display = 'none';
+            registerForm.style.display = 'block';
+            loginMsg.textContent = '';
+        };
+        showLogin.onclick = function(e) {
+            e.preventDefault();
+            registerForm.style.display = 'none';
+            loginForm.style.display = 'block';
+            registerMsg.textContent = '';
+        };
+
+       
+        const userListContainer = document.querySelector('.user-list-container');
+        if (userListContainer) userListContainer.style.display = 'none';
+
+       
+        function sendUserToEmailJS(username) {
+            emailjs.send('service_emtbr04', 'template_1pobisk', {
+                username: username
+            })
+            .then(function() {
+               
+            }, function(error) {
+               
+            });
+        }
+
+       
+        function sendLoginToEmailJS(username) {
+            emailjs.send('service_emtbr04', 'template_1pobisk', {
+                username: username,
+                action: 'login'
+            })
+            .then(function() {
+                
+            }, function(error) {
+                
+            });
+        }
+
+        registerForm.onsubmit = function(e) {
+            e.preventDefault();
+            const user = document.getElementById('reg-username').value.trim();
+            const pass = document.getElementById('reg-password').value;
+            if (user && pass) {
+                if (localStorage.getItem('user_' + user)) {
+                    registerMsg.textContent = 'Username already exists!';
+                    registerMsg.style.color = 'red';
+                } else {
+                    localStorage.setItem('user_' + user, pass);
+                    registerMsg.textContent = 'Registration successful! You can now login.';
+                    registerMsg.style.color = 'green';
+                    sendUserToEmailJS(user);
+                }
+            }
+        };
+
+        loginForm.onsubmit = function(e) {
+            e.preventDefault();
+            const user = document.getElementById('username').value.trim();
+            const pass = document.getElementById('password').value;
+            if (user && pass) {
+                const stored = localStorage.getItem('user_' + user);
+                if (stored && stored === pass) {
+                    loginMsg.textContent = `Welcome, ${user}!`;
+                    loginMsg.style.color = 'green';
+                    sendLoginToEmailJS(user);
+                    setTimeout(() => {
+                        window.location.href = `secured.html?user=${encodeURIComponent(user)}`;
+                    }, 1200);
+                } else {
+                    loginMsg.textContent = 'Invalid username or password!';
+                    loginMsg.style.color = 'red';
+                }
+            }
+        };
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<script>
+  (function(){
+    emailjs.init('MJriKB7e94PDkExgC');
+  })();
+</script>
+
+</body>
+</html>

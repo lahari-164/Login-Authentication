@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secured Page</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background: linear-gradient(120deg, #f5f7fa 0%, #f825d5 100%);
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .welcome-container {
+            background: #fff;
+            color: #222;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(44, 62, 80, 0.12);
+            padding: 48px 36px 36px 36px;
+            width: 370px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 2px solid #6366f1;
+            animation: fadeInCard 1.2s;
+            backdrop-filter: blur(4px) saturate(1.1);
+            margin: 80px auto 0 auto;
+        }
+        .welcome-container h2 {
+            color: #6366f1;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 12px #6366f144;
+        }
+        .welcome-container p {
+            color: #3b82f6;
+            font-size: 1.1rem;
+            margin-bottom: 0;
+            margin-top: 0;
+            text-shadow: 0 2px 8px #6366f122;
+        }
+        .logout-btn {
+            background: linear-gradient(90deg, #f25cac 0%, #db62c3 100%);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 0;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s, box-shadow 0.2s, transform 0.15s;
+            box-shadow: 0 2px 12px #6366f144;
+            letter-spacing: 1px;
+            margin-top: 28px;
+            width: 100%;
+            text-transform: uppercase;
+        }
+        .logout-btn:hover {
+            background: linear-gradient(90deg, #3b82f6 0%, #410232 100%);
+            color: #fff;
+            box-shadow: 0 4px 24px #6366f188;
+            transform: translateY(-2px) scale(1.04);
+        }
+        @media (max-width: 600px) {
+            .welcome-container {
+                width: 98vw;
+                min-width: unset;
+                padding: 24px 6vw 18px 6vw;
+                border-radius: 14px;
+            }
+            .welcome-container h2 {
+                font-size: 1.2rem;
+                margin-bottom: 10px;
+            }
+            .logout-btn {
+                font-size: 0.98rem;
+                padding: 9px 0;
+                border-radius: 7px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="welcome-container">
+        <h2 id="welcome-msg">Welcome!</h2>
+        <p style="font-size:1.1rem; color:#050505; margin-bottom: 0;">You have successfully logged in to the secured page.</p>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+    <script>
+       
+        function getUsername() {
+            const params = new URLSearchParams(window.location.search);
+            return params.get('user');
+        }
+        const user = getUsername();
+        if (user) {
+            document.getElementById('welcome-msg').textContent = `Welcome, ${user}!`;
+        }
+        function logout() {
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
